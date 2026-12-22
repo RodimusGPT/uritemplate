@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "/a~b?q=1&lang=en#top"],
+  "stdin": "",
+  "stdout": "/a~b?q=1&lang=en#top\n",
+  "exit": 0
+}

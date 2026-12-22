@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "/users/{id}/files/{name}.txt", "id=42", "name=notes"],
+  "stdin": "",
+  "stdout": "/users/42/files/notes.txt\n",
+  "exit": 0
+}
