@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "{hello}", "hello=Hello World!"],
+  "stdin": "",
+  "stdout": "Hello%20World%21\n",
+  "exit": 0
+}
