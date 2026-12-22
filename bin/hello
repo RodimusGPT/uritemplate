@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
-"""The starter program.
-
-It exists so that the template builds and passes one smoke test from its first
-commit. The team replaces it in its first upkeep change.
-"""
+"""Expand simple URI template expressions."""
+import re
 import sys
+from urllib.parse import quote
 
 NAME = "hello"
 VERSION = "0.0.0"
+
+
+def expand(template: str, assignments: list[str]) -> str:
+    values = {}
+    for assignment in assignments:
+        name, _, value = assignment.partition("=")
+        values[name] = quote(value, safe="")
+
+    return re.sub(r"\{([^{}]+)\}", lambda match: values.get(match[1], ""), template)
 
 
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--version"]:
         print(f"{NAME} {VERSION}")
         return 0
-    print(f"usage: {NAME} --version", file=sys.stderr)
+    if len(argv) >= 3 and argv[1] == "expand":
+        print(expand(argv[2], argv[3:]))
+        return 0
+    print(f"usage: {NAME} --version | expand TEMPLATE [NAME=VALUE ...]", file=sys.stderr)
     return 2
 
 
