@@ -195,6 +195,20 @@ def test_checks_that_have_not_finished_wait_on_github(closed):
     found = pull(closed, 20)
     assert (found["state"], found["who"]) == ("checks-running", "github")
     assert found["checks"]["Scope"] == "in_progress" and found["checks"]["Build"] == "queued"
+    assert found["why"] == "its checks are running"
+
+
+def test_checks_that_no_machine_has_taken_yet_stand_in_a_queue(closed):
+    claimed(closed)
+    green(closed, A1)
+    late = [workflow_run(1, "scope"), workflow_run(2, "checks", status="queued", conclusion=None, at="2026-12-22T20:25:15Z")]
+    closed.repo.workflows[A1] = late
+    for place, run in enumerate(closed.repo.runs[A1]):
+        if place > 2:  # Scope, Build, and Issue tests have finished
+            run.update(status="queued", conclusion=None, started_at=f"2026-12-22T20:49:5{place}Z")
+    found = pull(closed, 20)
+    assert (found["state"], found["who"]) == ("checks-running", "github")
+    assert found["why"] == "in GitHub's queue since 20:49 UTC: No regressions, Size and format"
 
 
 def test_a_run_that_waits_for_approval_waits_on_the_steward(closed):
@@ -203,6 +217,27 @@ def test_a_run_that_waits_for_approval_waits_on_the_steward(closed):
     closed.repo.workflows[A1] = [workflow_run(1, "scope"), workflow_run(2, "checks", conclusion="action_required")]
     found = pull(closed, 20)
     assert (found["state"], found["who"], found["runs"]) == ("needs-approval", "steward", [2])
+
+
+def test_a_check_that_github_could_not_start_waits_on_the_steward(closed):
+    claimed(closed)
+    green(closed, A1)
+    closed.repo.runs[A1] = [run for run in closed.repo.runs[A1] if run["name"] != "Scope"]
+    closed.repo.workflows[A1] = [workflow_run(1, "scope", conclusion="startup_failure"), workflow_run(2, "checks")]
+    found = pull(closed, 20)
+    assert (found["state"], found["who"], found["runs"]) == ("checks-unstarted", "steward", [1])
+    assert found["why"] == "GitHub could not start Scope (startup_failure): mend the cause, and the next push or edit starts it"
+    assert found["checks"]["Scope"] == "startup_failure" and found["checks"]["Build"] == "success"
+    assert "  #20   pull request  GitHub could not start Scope" in waits.render(view(closed))
+    # While the other run is held, the approval comes first: a visit can give it at once.
+    closed.repo.workflows[A1] = [workflow_run(1, "scope", conclusion="startup_failure"), workflow_run(2, "checks", conclusion="action_required")]
+    closed.repo.runs[A1] = []
+    assert pull(closed, 20)["state"] == "needs-approval"
+    # A new event on the pull request starts a new run, and that one counts.
+    closed.repo.runs[A1], closed.repo.workflows[A1] = one_round(3)
+    closed.repo.workflows[A1] += [workflow_run(1, "scope", conclusion="startup_failure", at="2026-12-22T09:00:00Z")]
+    found = pull(closed, 20)
+    assert found["checks"]["Scope"] == "success" and found["state"] == "needs-confirmation"
 
 
 def test_a_failed_check_waits_on_the_builder(closed):

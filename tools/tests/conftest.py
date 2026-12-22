@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import datetime as dt
 import pathlib
+import shutil
 import subprocess
 import sys
 
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+STARTER = pathlib.Path(__file__).resolve().parent / "starter"  # the files a system starts with, and then changes
 sys.path.insert(0, str(ROOT / "tools"))
 
 import common
@@ -35,6 +37,19 @@ CLOSED_ROSTER = {
 
 SPEC_ON_MAIN = "# Specification\n\n## Clauses\n\n### C1: The version\n\nIt prints the version.\n\n### C2: Unknown arguments\n\nIt refuses them.\n"
 MANIFEST_ON_MAIN = '{"suite": null, "cases": {"smoke/version": "C1", "usage/unknown": "C2"}, "excluded": {}}'
+
+
+def lay_out(root: pathlib.Path, *names: str) -> None:
+    """Copy these parts of this repository into `root`, around the project that every system starts with.
+
+    A system's own spec, cases, program, and commands move on, so no test leans on them.
+    """
+    for name in names:
+        if (ROOT / name).is_dir():
+            shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns("__pycache__", "tests"))
+        else:
+            shutil.copy(ROOT / name, root / name)
+    shutil.copytree(STARTER, root, dirs_exist_ok=True)
 
 
 def write_roster(directory: pathlib.Path, entries: dict[str, str]) -> pathlib.Path:

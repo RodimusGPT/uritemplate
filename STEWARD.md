@@ -95,6 +95,10 @@ These are the steps, for a visit by hand:
 
     The second command lists every open issue and pull request under whoever has to act next: you, an owner, or GitHub.
 
+    It can also say that GitHub could not start a check. For Scope in a public repository, the policy of [SETUP.md](SETUP.md), step 6, is missing. After that, the check starts at the pull request's next push, edit, or **Update branch**, because GitHub runs no failed start again.
+
+    Checks can stand in GitHub's queue for a while, and they start by themselves. A free account runs [20 jobs at once](https://docs.github.com/en/actions/reference/limits), and work in its other repositories counts too.
+
 Three things are worth knowing about `sync`:
 
 - It records each comment once, so running it twice changes nothing. Add `--dry-run` to see the lines without writing them.
@@ -169,7 +173,7 @@ Four limits hold for every merge:
 
 Only you and the deputy change the workflows, the harness, the tools, the Makefile, and the dependency files. [tools/paths.json](tools/paths.json) holds the list.
 
-1. Make the change on a branch and run `make check UPKEEP=1`.
+1. Make the change on a branch and run `make check UPKEEP=1`. If it touches the tools, run their own tests too, with pytest and PyYAML installed: `python3 -m pytest tools/tests`.
 2. Open a pull request whose text has the line `Upkeep:` followed by the reason. Fill in the Agent and Model lines, with `none` if you wrote it by hand.
 3. Sign it off with `/signoff` and the commit, unless your roster file carries the standing agreement.
 4. It needs two confirmations from confirmers other than you. The other of you merges it.
