@@ -17,3 +17,7 @@ Only a shape pull request changes this file, the cases, and the manifest.
 `expand TEMPLATE [NAME=VALUE ...]` replaces each `{name}` expression in the template with the variable's encoded value, prints the result followed by a newline, and exits with code 0. Each argument after the template defines one variable. The first `=` separates the name from the value. An undefined variable or one with an empty value expands to the empty string.
 
 The unreserved characters (`A`-`Z`, `a`-`z`, `0`-`9`, `-`, `.`, `_`, `~`) pass through unchanged. Each UTF-8 byte of every other character in a value is encoded as `%` followed by two uppercase hexadecimal digits.
+
+### C3: Unclosed opening brace
+
+If an opening `{` has no matching `}` by the end of `TEMPLATE`, `expand TEMPLATE [NAME=VALUE ...]` exits with code 1 and writes nothing to stdout, even if an earlier expression was complete.
