@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "{var}", "var=value"],
+  "stdin": "",
+  "stdout": "value\n",
+  "exit": 0
+}

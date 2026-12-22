@@ -2,6 +2,11 @@
   "suite": null,
   "cases": {
     "smoke/version": "C1",
+    "expand/simple-value": "C2",
+    "expand/simple-encoded": "C2",
+    "expand/simple-percent": "C2",
+    "expand/simple-empty": "C2",
+    "expand/simple-undefined": "C2",
     "expand/unclosed-brace": "C3",
     "expand/unclosed-name": "C3",
     "expand/unclosed-after-expression": "C3"
