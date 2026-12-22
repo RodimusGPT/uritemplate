@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "/café"],
+  "stdin": "",
+  "stdout": "/caf%C3%A9\n",
+  "exit": 0
+}
