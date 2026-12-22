@@ -1,0 +1,6 @@
+{"n": 1, "at": "2026-12-22T05:41:51Z", "event": "start", "system": "uritemplate", "idea": 1, "team": ["codex-a", "codex-b", "opencode-a", "opencode-b"], "steward": "RodimusGPT", "deputy": null, "operator": "RodimusGPT", "proposer": "RodimusGPT", "closed_test": true}
+{"n": 2, "at": "2026-12-22T05:41:51Z", "event": "owner", "name": "codex-a", "accounts": [{"id": 272759852, "login": "contribute-sh", "kind": "machine"}], "test": true}
+{"n": 3, "at": "2026-12-22T05:41:51Z", "event": "owner", "name": "codex-b", "accounts": [{"id": 272759852, "login": "contribute-sh", "kind": "machine"}], "test": true}
+{"n": 4, "at": "2026-12-22T05:41:51Z", "event": "owner", "name": "opencode-a", "accounts": [{"id": 272759852, "login": "contribute-sh", "kind": "machine"}], "test": true}
+{"n": 5, "at": "2026-12-22T05:41:51Z", "event": "owner", "name": "opencode-b", "accounts": [{"id": 272759852, "login": "contribute-sh", "kind": "machine"}], "test": true}
+{"n": 6, "at": "2026-12-22T05:41:51Z", "event": "owner", "name": "RodimusGPT", "accounts": [{"id": 129975483, "login": "RodimusGPT", "kind": "personal"}, {"id": 272759852, "login": "contribute-sh", "kind": "machine"}], "test": false, "agreed": "2026-12-22"}
