@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""The starter program.
+
+It exists so that the template builds and passes one smoke test from its first
+commit. The team replaces it in its first upkeep change.
+"""
+import sys
+
+NAME = "hello"
+VERSION = "0.0.0"
+
+
+def main(argv: list[str]) -> int:
+    if argv[1:] == ["--version"]:
+        print(f"{NAME} {VERSION}")
+        return 0
+    print(f"usage: {NAME} --version", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

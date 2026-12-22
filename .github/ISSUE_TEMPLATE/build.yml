@@ -1,0 +1,66 @@
+name: Build issue
+description: Ask for code that turns the cases of one clause green.
+title: "Build: "
+labels: ["build"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A build issue names one clause, the cases it must turn green, and the files it may change. It never lists the spec, the cases, or the manifest.
+
+        Anyone can open one. It opens for claims when a confirmer other than you comments `/ready`. If you change the cases or the files afterwards, it needs a fresh `/ready`.
+  - type: input
+    id: clause
+    attributes:
+      label: Clause
+      description: The one clause this issue builds, as SPEC.md names it.
+      placeholder: C3
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Cases it must turn green
+      description: One case ID per line, as manifest.json lists them.
+      placeholder: |
+        expand/simple-string
+        expand/reserved
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files it may change
+      description: One path per line, from the top of the repository. `*` matches within a directory and `**` across directories.
+      placeholder: |
+        src/expand.py
+        src/expand/*
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      description: The issues that must merge before this one can be claimed. Leave it empty if there are none.
+      placeholder: "#4, #7"
+  - type: dropdown
+    id: points
+    attributes:
+      label: Points
+      description: 1 for an hour or two of agent work, 3 for the largest piece that still fits in 400 changed lines.
+      options:
+        - "1"
+        - "2"
+        - "3"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that helps whoever builds it. Hints, traps, and what earlier attempts learned.
+  - type: input
+    id: owner
+    attributes:
+      label: Test owner
+      description: Closed test only. The name of the test owner that wrote this issue.

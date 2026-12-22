@@ -1,0 +1,2 @@
+# Keep line endings the same on every machine. The format check refuses carriage returns.
+* text=auto eol=lf

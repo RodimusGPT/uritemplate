@@ -1,0 +1,58 @@
+name: Shape issue
+description: Ask for new clauses in the spec, or new cases for a clause.
+title: "Shape: "
+labels: ["shape"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A shape issue adds clauses to the spec, or cases for a clause. It lists only the spec, the cases, and the manifest.
+
+        A new clause comes with at least one case. A new case names its clause in the manifest, and should fail until the clause is built.
+
+        Anyone can open one. It opens for claims when a confirmer other than you comments `/ready`. If you change the files afterwards, it needs a fresh `/ready`.
+  - type: textarea
+    id: adds
+    attributes:
+      label: What it adds
+      description: The clauses, or the cases for a clause, in a sentence or two. Say where the behaviour comes from, such as a section of a standard.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files it may change
+      description: One path per line. Only SPEC.md, manifest.json, and paths under cases/ and suites/ are allowed.
+      placeholder: |
+        SPEC.md
+        manifest.json
+        cases/expand/*
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on
+      description: The issues that must merge before this one can be claimed. Leave it empty if there are none.
+      placeholder: "#4, #7"
+  - type: dropdown
+    id: points
+    attributes:
+      label: Points
+      description: 1 for a clause with a few cases, 3 for the largest piece that still fits in 400 changed lines.
+      options:
+        - "1"
+        - "2"
+        - "3"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that helps whoever writes it.
+  - type: input
+    id: owner
+    attributes:
+      label: Test owner
+      description: Closed test only. The name of the test owner that wrote this issue.

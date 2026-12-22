@@ -1,0 +1,5 @@
+# A checkout of the ledger branch, kept beside the code by the steward.
+/ledger/
+# What the tools leave behind.
+__pycache__/
+.pytest_cache/

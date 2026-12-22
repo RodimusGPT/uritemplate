@@ -1,0 +1,76 @@
+# Build, Issue tests, No regressions, and Size and format.
+#
+# These four run the pull request's code, so they get a read-only token and no
+# secrets. Scope is in scope.yml, because it runs from the default branch.
+#
+# Every job runs on every pull request. Do not add a condition or a path
+# filter to a job: GitHub counts a skipped job as passed.
+name: checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Build
+        run: python3 tools/checks.py build
+
+  issue-tests:
+    name: Issue tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: true
+      - name: Fetch the ledger
+        run: git fetch --no-tags origin "+refs/heads/ledger:refs/remotes/origin/ledger"
+      - name: Issue tests
+        run: python3 tools/checks.py issue-tests --event "$GITHUB_EVENT_PATH" --base "HEAD^1"
+
+  no-regressions:
+    name: No regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: true
+      - name: Fetch the ledger
+        run: git fetch --no-tags origin "+refs/heads/ledger:refs/remotes/origin/ledger"
+      - name: No regressions
+        run: python3 tools/checks.py no-regressions --event "$GITHUB_EVENT_PATH" --base "HEAD^1"
+
+  size-format:
+    name: Size and format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Size and format
+        run: python3 tools/checks.py size-format --base "HEAD^1"

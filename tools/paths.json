@@ -1,0 +1,43 @@
+{
+  "shape": [
+    "SPEC.md",
+    "manifest.json",
+    "cases/**",
+    "suites/**",
+    ".gitmodules"
+  ],
+  "upkeep": [
+    ".github/**",
+    "harness/**",
+    "tools/**",
+    "Makefile",
+    "CONTRIBUTING.md",
+    "STEWARD.md",
+    "SETUP.md",
+    "LICENSE",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "**/requirements*.txt",
+    "**/pyproject.toml",
+    "**/package.json",
+    "**/package-lock.json",
+    "**/pnpm-lock.yaml",
+    "**/yarn.lock",
+    "**/go.mod",
+    "**/go.sum",
+    "**/Cargo.toml",
+    "**/Cargo.lock",
+    "**/Gemfile",
+    "**/Gemfile.lock"
+  ],
+  "uncounted": [
+    "LICENSE",
+    "**/package-lock.json",
+    "**/pnpm-lock.yaml",
+    "**/yarn.lock",
+    "**/go.sum",
+    "**/Cargo.lock",
+    "**/Gemfile.lock"
+  ]
+}

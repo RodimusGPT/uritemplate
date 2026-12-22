@@ -1,0 +1,37 @@
+# Scope: the pull request names an issue its owner has claimed, and touches
+# only the files that issue lists.
+#
+# This workflow runs from the default branch, never from the pull request, so
+# a pull request cannot change it or switch it off. It reads facts about the
+# pull request from GitHub and it reads the ledger. It never checks out and
+# never runs the pull request's code. Keep it that way: this trigger must not
+# be used to run code from a pull request.
+name: scope
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: scope-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch the ledger
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/ledger:refs/remotes/origin/ledger"
+      - name: Scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/checks.py scope --event "$GITHUB_EVENT_PATH" --repo "$GITHUB_REPOSITORY"
