@@ -11,3 +11,9 @@ Only a shape pull request changes this file, the cases, and the manifest.
 ### C1: The version
 
 `hello --version` prints `hello`, a space, and the version, then a newline. It exits with code 0.
+
+### C2: Simple string expansion
+
+`expand TEMPLATE [NAME=VALUE ...]` replaces each `{name}` expression in the template with the variable's encoded value, prints the result followed by a newline, and exits with code 0. Each argument after the template defines one variable. The first `=` separates the name from the value. An undefined variable or one with an empty value expands to the empty string.
+
+The unreserved characters (`A`-`Z`, `a`-`z`, `0`-`9`, `-`, `.`, `_`, `~`) pass through unchanged. Each UTF-8 byte of every other character in a value is encoded as `%` followed by two uppercase hexadecimal digits.

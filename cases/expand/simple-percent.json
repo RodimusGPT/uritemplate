@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "{half}", "half=50%"],
+  "stdin": "",
+  "stdout": "50%25\n",
+  "exit": 0
+}
