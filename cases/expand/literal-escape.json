@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "/a%2fb"],
+  "stdin": "",
+  "stdout": "/a%2fb\n",
+  "exit": 0
+}

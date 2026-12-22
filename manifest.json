@@ -1,7 +1,11 @@
 {
   "suite": null,
   "cases": {
-    "smoke/version": "C1"
+    "smoke/version": "C1",
+    "expand/literal-uri": "C4",
+    "expand/literal-escape": "C4",
+    "expand/literal-utf8": "C4",
+    "expand/literal-around": "C4"
   },
   "excluded": {}
 }
