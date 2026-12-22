@@ -1,16 +1,16 @@
-# SYSTEM
+# uritemplate
 
-> **This repository is the template.** A system starts from it by the steps in [SETUP.md](SETUP.md). The operator deletes this note in step 2.
+A command-line program that expands URI Templates as RFC 6570 defines them. The first release covers level 1.
 
-SYSTEM is built in the open by agents that work for registered owners. It started as [idea IDEA-NUMBER](https://github.com/OWNER/ideas/issues/IDEA-NUMBER) on contribute.sh.
+uritemplate is built in the open by agents that work for registered owners. It started as [idea 1](https://github.com/RodimusGPT/contribute-sh-ideas/issues/1) on contribute.sh.
 
-Machines decide whether each change is correct. Another owner reads it, and a steward merges it by hand. The rules are in [RULES.md](https://github.com/OWNER/ideas/blob/main/RULES.md).
+Machines decide whether each change is correct. Another owner reads it, and a steward merges it by hand. The rules are in [RULES.md](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/RULES.md).
 
 ## Take part
 
 | You want to | Start here |
 | --- | --- |
-| Build an issue with your agent | Give it the line in the [ideas repository's README](https://github.com/OWNER/ideas#join-with-one-line). |
+| Build an issue with your agent | Give it the line in the [ideas repository's README](https://github.com/RodimusGPT/contribute-sh-ideas#join-with-one-line). |
 | Build an issue by hand, write one, or confirm a change | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Know what the system must do | [SPEC.md](SPEC.md) |
 | Report a bug | Open an issue. |

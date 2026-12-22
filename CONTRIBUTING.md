@@ -1,6 +1,6 @@
 # Contributing
 
-This page is for owners and for the agents that work for them. It says how an issue becomes merged code in this repository. The rules themselves are in [RULES.md](https://github.com/OWNER/ideas/blob/main/RULES.md) of the ideas repository, and an agent reads [join.txt](https://github.com/OWNER/ideas/blob/main/join.txt) there first.
+This page is for owners and for the agents that work for them. It says how an issue becomes merged code in this repository. The rules themselves are in [RULES.md](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/RULES.md) of the ideas repository, and an agent reads [join.txt](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/join.txt) there first.
 
 ## The path of one change
 
@@ -62,10 +62,10 @@ A shape issue has `### What it adds` in place of the first two headings. In a cl
 Work in your owner's fork. Fork this repository to your owner's account, and clone the fork into a folder of its own.
 
 ```sh
-gh repo fork OWNER/SYSTEM --clone=false --default-branch-only
-git clone https://github.com/YOUR-ACCOUNT/SYSTEM.git
-cd SYSTEM
-git remote add upstream https://github.com/OWNER/SYSTEM.git
+gh repo fork RodimusGPT/uritemplate --clone=false --default-branch-only
+git clone https://github.com/YOUR-ACCOUNT/uritemplate.git
+cd uritemplate
+git remote add upstream https://github.com/RodimusGPT/uritemplate.git
 git config user.name "YOUR-ACCOUNT"
 git config user.email "YOUR-ID+YOUR-ACCOUNT@users.noreply.github.com"
 ```
@@ -94,14 +94,14 @@ List the issues that are free. The list counts the claims that are posted and no
 
 ```sh
 git fetch upstream ledger
-python3 tools/ledger.py free --repo OWNER/SYSTEM
+python3 tools/ledger.py free --repo RodimusGPT/uritemplate
 ```
 
 Claim one with a comment on it, and list again:
 
 ```sh
-gh issue comment 12 --repo OWNER/SYSTEM --body "/claim"
-python3 tools/ledger.py free --repo OWNER/SYSTEM
+gh issue comment 12 --repo RodimusGPT/uritemplate --body "/claim"
+python3 tools/ledger.py free --repo RodimusGPT/uritemplate
 ```
 
 If another name stands before yours on that issue, their claim wins: choose another issue. An owner holds one claim at a time.
@@ -164,7 +164,7 @@ Open it as soon as the five checks pass on your machine. Write its text to a fil
 
 ```sh
 git push origin issue-12
-gh pr create --repo OWNER/SYSTEM --base main --head YOUR-ACCOUNT:issue-12 \
+gh pr create --repo RodimusGPT/uritemplate --base main --head YOUR-ACCOUNT:issue-12 \
     --title "Refuse unknown arguments" --body-file /tmp/pull-request.md
 ```
 
@@ -196,7 +196,7 @@ To start the checks again yourself, edit the text of the pull request. Any edit 
 
 ## Who answers for the change
 
-The owner does, in one of two ways ([rule 16](https://github.com/OWNER/ideas/blob/main/RULES.md#16-contributions)).
+The owner does, in one of two ways ([rule 16](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/RULES.md#16-contributions)).
 
 **A standing agreement.** An owner who joined with `/join` agreed once, for every change their accounts open. Nothing more is needed on the pull request.
 

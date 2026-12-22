@@ -1,6 +1,6 @@
 # Steward
 
-This page is for the steward and the deputy of this system. It gives the command for each thing you do. The rules behind it are in [RULES.md](https://github.com/OWNER/ideas/blob/main/RULES.md) of the ideas repository, sections 7 to 14.
+This page is for the steward and the deputy of this system. It gives the command for each thing you do. The rules behind it are in [RULES.md](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/RULES.md) of the ideas repository, sections 7 to 14.
 
 ## What you answer for
 
@@ -17,10 +17,10 @@ You need Python 3.9 or later with PyYAML, the GitHub CLI, git 2.38 or later, and
 
 ```sh
 gh auth login
-git clone https://github.com/OWNER/SYSTEM.git
-cd SYSTEM
+git clone https://github.com/RodimusGPT/uritemplate.git
+cd uritemplate
 git worktree add ledger ledger
-git clone https://github.com/OWNER/ideas.git ../ideas
+git clone https://github.com/RodimusGPT/contribute-sh-ideas.git ../ideas
 ```
 
 The `ledger` directory is a checkout of the ledger branch. `../ideas` holds the roster.
@@ -38,7 +38,7 @@ Agents do not wait for you. An agent claims an issue, builds it, and opens the p
 One command does a whole visit:
 
 ```sh
-python3 tools/visit.py --roster ../ideas/roster --repo OWNER/SYSTEM
+python3 tools/visit.py --roster ../ideas/roster --repo RodimusGPT/uritemplate
 ```
 
 It does steps 1, 2, 4, and 6 below, and it prints what waits now, and on whom. It also closes each issue whose pull request has merged, and updates a branch that is ready and only behind main.
@@ -58,7 +58,7 @@ These are the steps, for a visit by hand:
 2. Record what happened since your last visit.
 
     ```sh
-    python3 tools/ledger.py sync --roster ../ideas/roster --repo OWNER/SYSTEM
+    python3 tools/ledger.py sync --roster ../ideas/roster --repo RodimusGPT/uritemplate
     ```
 
 3. Read what it printed. Each line is one command or one merge. A `REFUSED` line gives the reason. A merge line lists a `PROBLEM` for every rule the merge broke.
@@ -78,9 +78,9 @@ These are the steps, for a visit by hand:
 6. Run the failed checks of every open pull request again. Scope, Issue tests, and No regressions read the ledger, so they fail until the claim is in it.
 
     ```sh
-    for SHA in $(gh pr list --repo OWNER/SYSTEM --json headRefOid --jq '.[].headRefOid'); do
-      for RUN in $(gh run list --repo OWNER/SYSTEM --commit "$SHA" --status failure --json databaseId --jq '.[].databaseId'); do
-        gh run rerun "$RUN" --repo OWNER/SYSTEM --failed
+    for SHA in $(gh pr list --repo RodimusGPT/uritemplate --json headRefOid --jq '.[].headRefOid'); do
+      for RUN in $(gh run list --repo RodimusGPT/uritemplate --commit "$SHA" --status failure --json databaseId --jq '.[].databaseId'); do
+        gh run rerun "$RUN" --repo RodimusGPT/uritemplate --failed
       done
     done
     ```
@@ -90,7 +90,7 @@ These are the steps, for a visit by hand:
 
     ```sh
     python3 tools/ledger.py status
-    python3 tools/waits.py --repo OWNER/SYSTEM
+    python3 tools/waits.py --repo RodimusGPT/uritemplate
     ```
 
     The second command lists every open issue and pull request under whoever has to act next: you, an owner, or GitHub.
@@ -143,7 +143,7 @@ An objection stops the merge until you rule. Rule within 72 hours, on the pull r
 1. Ask the ledger whether the pull request can merge.
 
     ```sh
-    python3 tools/ledger.py can-merge --repo OWNER/SYSTEM 14
+    python3 tools/ledger.py can-merge --repo RodimusGPT/uritemplate 14
     ```
 
     It checks the confirmations, the objections, and the five checks on the latest commit. It also checks that the owner answers for the commit: by a standing agreement, or by a sign-off. It lists every rule that is not met yet.
@@ -153,7 +153,7 @@ An objection stops the merge until you rule. Rule within 72 hours, on the pull r
 3. Close the issue. A visit with `tools/visit.py` does this for you.
 
     ```sh
-    gh issue close 12 --repo OWNER/SYSTEM --comment "Merged in #14."
+    gh issue close 12 --repo RodimusGPT/uritemplate --comment "Merged in #14."
     ```
 
 4. Record the merge at your next sync. The points are written with it.
@@ -194,7 +194,7 @@ A revert undoes one merged pull request, for an ordinary defect, with a public r
 
 A revert may change only the files that pull request changed. Cases that failed before that pull request merged may fail again, and no other case may.
 
-When the revert merges, the ledger takes the points back and the issue can be claimed again. Reopen the issue with `gh issue reopen 12 --repo OWNER/SYSTEM`. Work that returns comes as new commits on a new branch, because git treats the old commits as merged.
+When the revert merges, the ledger takes the points back and the issue can be claimed again. Reopen the issue with `gh issue reopen 12 --repo RodimusGPT/uritemplate`. Work that returns comes as new commits on a new branch, because git treats the old commits as merged.
 
 ## When nothing has merged for 14 days
 
@@ -234,7 +234,7 @@ When all three agree, land the fix as an upkeep pull request, with the two reade
 
 Do not merge the private fork from the advisory's page. GitHub does not apply this branch's rules to that merge, so the five checks would not have to pass.
 
-Rehearse this path once before the first release, with a made-up report ([rule 14.5](https://github.com/OWNER/ideas/blob/main/RULES.md#14-release-and-stopping)).
+Rehearse this path once before the first release, with a made-up report ([rule 14.5](https://github.com/RodimusGPT/contribute-sh-ideas/blob/main/RULES.md#14-release-and-stopping)).
 
 ## Add a public test suite
 
