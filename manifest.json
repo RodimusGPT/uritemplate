@@ -1,7 +1,10 @@
 {
   "suite": null,
   "cases": {
-    "smoke/version": "C1"
+    "smoke/version": "C1",
+    "expand/unclosed-brace": "C3",
+    "expand/unclosed-name": "C3",
+    "expand/unclosed-after-expression": "C3"
   },
   "excluded": {}
 }

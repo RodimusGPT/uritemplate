@@ -11,3 +11,7 @@ Only a shape pull request changes this file, the cases, and the manifest.
 ### C1: The version
 
 `hello --version` prints `hello`, a space, and the version, then a newline. It exits with code 0.
+
+### C3: Unclosed opening brace
+
+If an opening `{` has no matching `}` by the end of `TEMPLATE`, `expand TEMPLATE [NAME=VALUE ...]` exits with code 1 and writes nothing to stdout, even if an earlier expression was complete.

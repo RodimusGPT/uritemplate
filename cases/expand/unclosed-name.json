@@ -1,0 +1,6 @@
+{
+  "args": ["expand", "users/{id", "id=42"],
+  "stdin": "",
+  "stdout": "",
+  "exit": 1
+}
