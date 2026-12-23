@@ -17,11 +17,28 @@ def expand(template: str, assignments: list[str]) -> str:
     return re.sub(r"\{([^{}]+)\}", lambda match: values.get(match[1], ""), template)
 
 
+def unclosed_brace(template: str) -> int:
+    """Return the index of the first "{" not closed by a "}" before the next "{", or -1."""
+    open_at = -1
+    for index, char in enumerate(template):
+        if char == "{":
+            if open_at != -1:
+                return open_at
+            open_at = index
+        elif char == "}":
+            open_at = -1
+    return open_at
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--version"]:
         print(f"{NAME} {VERSION}")
         return 0
     if len(argv) >= 3 and argv[1] == "expand":
+        start = unclosed_brace(argv[2])
+        if start != -1:
+            print(f"{NAME}: unclosed '{{' at position {start}", file=sys.stderr)
+            return 1
         print(expand(argv[2], argv[3:]))
         return 0
     print(f"usage: {NAME} --version | expand TEMPLATE [NAME=VALUE ...]", file=sys.stderr)
