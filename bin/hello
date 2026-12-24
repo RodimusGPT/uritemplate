@@ -34,7 +34,7 @@ def encode_literal(text: str) -> str:
     return "".join(out)
 
 
-def expand(template: str, assignments: list[str]) -> str | None:
+def expand(template: str, assignments: list[str]) -> str:
     values = {}
     for assignment in assignments:
         name, _, value = assignment.partition("=")
@@ -47,8 +47,6 @@ def expand(template: str, assignments: list[str]) -> str | None:
         if template[i] == "{":
             out.append(encode_literal(template[literal_start:i]))
             end = template.find("}", i + 1)
-            if end == -1:
-                return None
             out.append(values.get(template[i + 1 : end], ""))
             i = end + 1
             literal_start = i
@@ -58,15 +56,29 @@ def expand(template: str, assignments: list[str]) -> str | None:
     return "".join(out)
 
 
+def unclosed_brace(template: str) -> int:
+    """Return the index of the first "{" not closed by a "}" before the next "{", or -1."""
+    open_at = -1
+    for index, char in enumerate(template):
+        if char == "{":
+            if open_at != -1:
+                return open_at
+            open_at = index
+        elif char == "}":
+            open_at = -1
+    return open_at
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--version"]:
         print(f"{NAME} {VERSION}")
         return 0
     if len(argv) >= 3 and argv[1] == "expand":
-        result = expand(argv[2], argv[3:])
-        if result is None:
+        start = unclosed_brace(argv[2])
+        if start != -1:
+            print(f"{NAME}: unclosed '{{' at position {start}", file=sys.stderr)
             return 1
-        print(result)
+        print(expand(argv[2], argv[3:]))
         return 0
     print(f"usage: {NAME} --version | expand TEMPLATE [NAME=VALUE ...]", file=sys.stderr)
     return 2
