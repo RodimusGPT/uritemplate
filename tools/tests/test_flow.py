@@ -27,11 +27,12 @@ from conftest import (
     ROOT,
     build_body,
     git,
+    lay_out,
     pull_body,
     shape_body,
     write_roster,
 )
-from test_checks import COPY, SHAPE_FILES, Repo
+from test_checks import SHAPE_FILES, Repo
 
 FIVE = ("Scope", "Build", "Issue tests", "No regressions", "Size and format")
 LATER = "2026-12-23T00:00:00Z"
@@ -157,12 +158,7 @@ class Desk:
         self.repo = Repo.__new__(Repo)
         self.repo.root = tmp_path / "system"
         self.repo.root.mkdir()
-        for name in [*COPY, ".gitignore"]:
-            source = ROOT / name
-            if source.is_dir():
-                shutil.copytree(source, self.repo.root / name, ignore=shutil.ignore_patterns("__pycache__", "tests"))
-            else:
-                shutil.copy(source, self.repo.root / name)
+        lay_out(self.repo.root, "harness", "tools", ".gitignore")
         root = self.repo.root
         git(root, "init", "-q", "-b", "main")
         git(root, "add", ".")

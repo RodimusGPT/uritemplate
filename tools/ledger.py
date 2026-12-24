@@ -466,6 +466,12 @@ def counted_runs(check_runs: list[dict], workflow_runs: list[dict]) -> dict[str,
     Each answer holds `result` (`success`, or anything else), `at` (when it
     started), and `run` (the workflow run's number). A check that is absent
     from the answer did not run.
+
+    GitHub can end a run before any job of it starts: a public repository
+    without the policy of SETUP.md, step 6, ends every run of scope.yml so,
+    with `startup_failure`. Such an answer also holds `unstarted`. GitHub does
+    not run it again, so someone has to mend the cause, and the pull request
+    then needs a new event.
     """
     found: dict[str, dict] = {}
     for name in FIVE_CHECKS:
@@ -490,6 +496,9 @@ def counted_runs(check_runs: list[dict], workflow_runs: list[dict]) -> dict[str,
             # The run has not started this job yet, or it waits for someone to approve it.
             result = newest.get("conclusion") or newest.get("status") or "pending"
             found[name] = {"result": result, "at": started, "run": newest.get("id")}
+        elif newest.get("conclusion") != "success":
+            # GitHub ended the run with no job for this check: it could not start the workflow.
+            found[name] = {"result": newest.get("conclusion") or "failure", "at": started, "run": newest.get("id"), "unstarted": True}
     return found
 
 

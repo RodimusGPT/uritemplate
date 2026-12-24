@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import common
 import pytest
-from conftest import ROOT, build_body, pull_body, shape_body
+from conftest import ROOT, STARTER, build_body, pull_body, shape_body
 
 PATHS = common.Paths.load(ROOT)
 
@@ -228,12 +228,27 @@ def test_manifest_refuses_unknown_keys_and_wrong_types():
         common.Manifest.from_text('{"cases": ["a"], "excluded": {}}')
 
 
-def test_the_template_manifest_fits_the_template_spec():
-    manifest = common.Manifest.from_text((ROOT / "manifest.json").read_text())
-    clauses = common.clauses((ROOT / "SPEC.md").read_text())
+def manifest_and_clauses(root):
+    return common.Manifest.from_text((root / "manifest.json").read_text()), common.clauses((root / "SPEC.md").read_text())
+
+
+def test_this_repositorys_manifest_fits_its_spec():
+    manifest, clauses = manifest_and_clauses(ROOT)
+    assert manifest.problems(clauses) == []
+
+
+def test_the_starter_has_one_clause_and_one_case():
+    manifest, clauses = manifest_and_clauses(STARTER)
     assert clauses == {"C1": "The version"}
     assert manifest.cases == {"smoke/version": "C1"}
-    assert manifest.problems(clauses) == []
+
+
+@pytest.mark.skipif("**This repository is the template.**" not in (ROOT / "README.md").read_text(encoding="utf-8"), reason="a system's own files have moved on")
+def test_the_starter_is_what_the_template_holds():
+    files = [path.relative_to(STARTER) for path in STARTER.rglob("*") if path.is_file()]
+    assert len(files) == 6
+    for path in files:
+        assert (STARTER / path).read_bytes() == (ROOT / path).read_bytes(), f"{path} changed: copy it to tools/tests/starter/"
 
 
 def test_clauses_are_headings_and_code_blocks_are_skipped():

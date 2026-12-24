@@ -1,0 +1,6 @@
+{
+  "args": ["--version"],
+  "stdin": "",
+  "stdout": "hello 0.0.0\n",
+  "exit": 0
+}

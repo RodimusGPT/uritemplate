@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import pathlib
-import shutil
 import subprocess
 import sys
 
@@ -19,9 +18,11 @@ from conftest import (
     EVE,
     RIVER,
     ROOT,
+    STARTER,
     World,
     build_body,
     git,
+    lay_out,
     pull_body,
     sha,
     shape_body,
@@ -337,9 +338,6 @@ def test_format_failure_fails_the_check():
 # --- the whole thing, in a real repository
 
 
-COPY = ["bin", "cases", "harness", "tools", "Makefile", "SPEC.md", "manifest.json"]
-
-
 class Repo:
     """A system made from the template, with a ledger beside it."""
 
@@ -348,12 +346,7 @@ class Repo:
         self.root.mkdir()
         self.world = world
         self.ledger = root / "ledger.jsonl"
-        for name in COPY:
-            source = ROOT / name
-            if source.is_dir():
-                shutil.copytree(source, self.root / name, ignore=shutil.ignore_patterns("__pycache__", "tests"))
-            else:
-                shutil.copy(source, self.root / name)
+        lay_out(self.root, "harness", "tools")
         git(self.root, "init", "-q", "-b", "main")
         git(self.root, "add", ".")
         git(self.root, "commit", "-q", "-m", "the template")
@@ -624,7 +617,7 @@ def test_a_revert_passes_and_the_case_becomes_pending_again(repo):
     done = repo.run("all", "--reverts", "22")
     assert done.returncode == 0, done.stdout + done.stderr
     assert "usage/name fails again and becomes pending, as it was before the reverted change" in done.stdout
-    assert (repo.root / "bin/hello").read_text() == (ROOT / "bin/hello").read_text()
+    assert (repo.root / "bin/hello").read_text() == (STARTER / "bin/hello").read_text()
 
 
 def test_a_revert_cannot_break_what_passed_before(repo):
@@ -709,4 +702,4 @@ def test_the_checks_need_nothing_but_python_itself():
     assert done.stdout.strip() == "ok", done.stderr
     code = "import sys; sys.modules['yaml'] = None; sys.argv = ['x', '--only', 'smoke/']; import runpy; runpy.run_path('harness/run.py', run_name='__main__')"
     done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=False)
-    assert '"smoke/version": "pass"' in done.stdout, done.stderr
+    assert done.returncode == 0 and '"pass"' in done.stdout, done.stderr

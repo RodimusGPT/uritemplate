@@ -463,6 +463,19 @@ def test_a_run_that_waits_for_approval_has_not_passed():
     assert ledger.check_results(jobs, runs) == dict.fromkeys(ledger.FIVE_CHECKS, "action_required")
 
 
+def test_a_run_that_github_could_not_start_is_told_apart_from_a_check_that_did_not_run():
+    jobs, runs = one_round(1)
+    blocked = [*runs, workflow_run(3, "scope", "completed", "startup_failure")]  # a public repository without the policy for scope.yml
+    counted = ledger.counted_runs(jobs, blocked)
+    assert counted["Scope"] == {"result": "startup_failure", "at": "2026-12-22T10:00:00Z", "run": 3, "unstarted": True}
+    assert "unstarted" not in counted["Build"] and ledger.check_results(jobs, blocked) == {**GREEN, "Scope": "startup_failure"}
+    # The old green result does not stand in for it, and a run that waits for approval is not one that could not start.
+    held = [*runs, workflow_run(3, "scope", "completed", "action_required")]
+    assert "unstarted" not in ledger.counted_runs(jobs, held)["Scope"]
+    # A run that ended well without the job leaves the check out, as before: it did not run.
+    assert "Scope" not in ledger.check_results(jobs, [*runs, workflow_run(3, "scope")])
+
+
 def test_a_job_named_scope_in_the_pull_requests_own_workflow_does_not_count():
     jobs, runs = one_round(1, Scope="failure")
     forged = job(999, "Scope", 2)  # a job the pull request added to its copy of checks.yml, finished last
