@@ -6,6 +6,8 @@ You need Python 3 with PyYAML, the GitHub CLI, git 2.42 or later, make, and perl
 
 The steps use two stand-ins. `OWNER` is the account that owns the repositories, and `SYSTEM` is the name of the system's repository.
 
+In a closed test, `tools/round.py` of the ideas repository makes the settings of steps 5 to 8, 10, and 12 for you. It asks at your terminal, once the repository is public.
+
 ## Before the first system: make this a template
 
 Put these files in a repository of their own. In its settings, select **Template repository**. GitHub's page on [template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository) shows where.
@@ -92,6 +94,14 @@ In **Settings**, **Actions**, **General**:
 - Under **Workflow permissions**, choose the read-only option.
 - Leave **Allow GitHub Actions to create and approve pull requests** cleared.
 
+Then let the Scope check start. Since December 2026, GitHub [blocks](https://docs.github.com/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target) workflows that start on `pull_request_target` in a public repository. The Scope check is one, so that a pull request cannot change it.
+
+In **Settings**, **Actions**, **Policies**, add a policy and make it active. Target the workflow path `.github/workflows/scope.yml`. Under **Restrict events**, allow `pull_request_target` and nothing else.
+
+That workflow never checks out and never runs a pull request's code, which is what makes the event safe there. GitHub's page on [controlling workflow execution](https://docs.github.com/actions/how-tos/administer/control-workflow-execution) shows the policy pages.
+
+Make this policy before the first pull request opens. Where one opened earlier, its run of `scope.yml` failed at startup, and GitHub does not run that run again. Scope then starts at that pull request's next push or edit, or when its branch is updated from main.
+
 ## 7. Protect main
 
 In **Settings**, **Branches**, click **Add classic branch protection rule**. Set **Branch name pattern** to `main`, and select:
@@ -106,7 +116,9 @@ The five checks cannot be picked yet. GitHub offers a check only after it [has c
 
 ## 8. Protect the ledger
 
-Add a second classic rule with the pattern `ledger`, and select nothing in it. A protected branch refuses force pushes and deletions, so a recorded line stays recorded.
+Add a second classic rule with the pattern `ledger`. Select only **Do not allow bypassing the above settings**, so that the rule binds you as well.
+
+A protected branch refuses force pushes and deletions, so a recorded line stays recorded.
 
 ## 9. Give the steward and the deputy access
 

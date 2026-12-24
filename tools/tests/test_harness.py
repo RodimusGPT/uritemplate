@@ -3,12 +3,11 @@ from __future__ import annotations
 
 import json
 import pathlib
-import shutil
 import subprocess
 import sys
 
 import pytest
-from conftest import ROOT
+from conftest import ROOT, lay_out
 
 PROGRAM = '''#!/usr/bin/env python3
 import sys, time
@@ -51,8 +50,7 @@ def run(system: pathlib.Path, *args: str) -> tuple[dict, subprocess.CompletedPro
 
 def test_the_starter_runs_even_when_its_executable_bit_was_lost(tmp_path):
     """Files uploaded through a browser lose the bit, and the template must still pass its one case."""
-    for name in ("harness", "bin", "cases"):
-        shutil.copytree(ROOT / name, tmp_path / name, ignore=shutil.ignore_patterns("__pycache__"))
+    lay_out(tmp_path, "harness")
     (tmp_path / "bin/hello").chmod(0o644)
     results, done = run(tmp_path)
     assert done.returncode == 0 and results["cases"] == {"smoke/version": "pass"}, done.stderr
@@ -116,6 +114,6 @@ def test_only_runs_the_cases_under_a_prefix_and_out_writes_a_file(system):
     assert "2 of 2 case(s) pass" in done.stderr
 
 
-def test_the_template_passes_its_own_smoke_test():
+def test_this_repository_passes_its_own_smoke_test():
     done = subprocess.run([sys.executable, "harness/run.py", "--only", "smoke/"], cwd=ROOT, capture_output=True, text=True, check=False)
-    assert json.loads(done.stdout)["cases"] == {"smoke/version": "pass"}
+    assert set(json.loads(done.stdout)["cases"].values()) == {"pass"}, done.stdout

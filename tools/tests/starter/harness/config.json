@@ -1,0 +1,5 @@
+{
+  "command": ["python3", "bin/hello"],
+  "cases_dir": "cases",
+  "timeout_seconds": 10
+}

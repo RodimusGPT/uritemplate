@@ -281,8 +281,20 @@ def pull_entry(state: ledger.State, ctx: ledger.Context, pull: dict, posted: dic
     if "action_required" in checks.values():
         runs = sorted({run["run"] for run in counted.values() if run["result"] == "action_required" and run["run"]})
         return entry | wait("needs-approval", STEWARD, "GitHub holds its checks until someone with write access approves the run") | {"runs": runs}
-    if any(value in RUNNING for value in checks.values()):
+    going = [name for name, value in checks.items() if value in RUNNING]
+    if going and all(checks[name] == "queued" for name in going):
+        # GitHub runs only so many jobs at once for an account, over all of its repositories.
+        since = min(counted[name]["at"] or "" for name in going)
+        return entry | wait("checks-running", GITHUB, f"in GitHub's queue since {since[11:16]} UTC: {', '.join(going)}")
+    if going:
         return entry | wait("checks-running", GITHUB, "its checks are running")
+    unstarted = [name for name in checks if counted.get(name, {}).get("unstarted")]
+    if unstarted:
+        # Nobody else is told, and GitHub does not run such a run again: STEWARD.md says what mends it.
+        runs = sorted({counted[name]["run"] for name in unstarted if counted[name]["run"]})
+        ends = ", ".join(sorted({counted[name]["result"] for name in unstarted}))
+        why = f"GitHub could not start {', '.join(unstarted)} ({ends}): mend the cause, and the next push or edit starts it"
+        return entry | wait("checks-unstarted", STEWARD, why) | {"runs": runs}
     missing = [name for name, value in checks.items() if value is None]
     if missing:
         return entry | wait("checks-missing", GITHUB, f"GitHub has not started: {', '.join(missing)}")
