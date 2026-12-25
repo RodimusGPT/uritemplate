@@ -53,3 +53,4 @@
 {"n": 53, "at": "2026-12-25T00:45:35Z", "event": "claim", "src": "comment:8051231253", "on": 10, "account": 272759852, "login": "contribute-sh", "ok": true, "issue": 10, "owner": "claude-a", "accounts": [272759852], "attempt": 2}
 {"n": 54, "at": "2026-12-25T00:59:00Z", "event": "confirm", "src": "comment:8051525063", "on": 16, "account": 272759852, "login": "contribute-sh", "ok": true, "pr": 16, "commit": "5b46de3a23c95b6f1c1acf83ace71a7565c78796", "owner": "codex-c"}
 {"n": 55, "at": "2026-12-25T01:06:12Z", "event": "merge", "src": "merge:16", "ok": true, "pr": 16, "head": "5b46de3a23c95b6f1c1acf83ace71a7565c78796", "merge_commit": "fc2b618ee9ee56c185ff4859906e6ed285794f82", "merged_by": {"login": "RodimusGPT", "id": 129975483}, "kind": "build", "owner": "claude-a", "issue": 10, "points": {"claude-a": 1, "codex-b": 1}}
+{"n": 56, "at": "2026-12-25T04:27:18Z", "event": "released", "ok": true, "tag": "v1.0.0", "points": {"RodimusGPT": 5}}
