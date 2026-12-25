@@ -7,6 +7,21 @@ from urllib.parse import quote
 NAME = "hello"
 VERSION = "0.0.0"
 
+RESERVED = ":/?#[]@!$&'()*+,;="
+TRIPLET = re.compile(r"%[0-9A-Fa-f]{2}")
+
+
+def encode_literal(text: str) -> str:
+    """Keep URI characters and percent-encoded triplets; percent-encode the rest as UTF-8."""
+    parts = []
+    last = 0
+    for match in TRIPLET.finditer(text):
+        parts.append(quote(text[last : match.start()], safe=RESERVED))
+        parts.append(match[0])
+        last = match.end()
+    parts.append(quote(text[last:], safe=RESERVED))
+    return "".join(parts)
+
 
 def expand(template: str, assignments: list[str]) -> str:
     values = {}
@@ -14,7 +29,14 @@ def expand(template: str, assignments: list[str]) -> str:
         name, _, value = assignment.partition("=")
         values[name] = quote(value, safe="")
 
-    return re.sub(r"\{([^{}]+)\}", lambda match: values.get(match[1], ""), template)
+    parts = []
+    last = 0
+    for match in re.finditer(r"\{([^{}]+)\}", template):
+        parts.append(encode_literal(template[last : match.start()]))
+        parts.append(values.get(match[1], ""))
+        last = match.end()
+    parts.append(encode_literal(template[last:]))
+    return "".join(parts)
 
 
 def unclosed_brace(template: str) -> int:
